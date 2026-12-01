@@ -118,53 +118,6 @@ function buildDrawerDecision(module) {
   `;
 }
 
-// Add supplementary references to the existing Read more paragraph.
-// Module text stays in modules.js; no separate resource box is rendered.
-function mergeReadMoreLinks(body, moduleId) {
-  const resources = ((window.coastConnectResources || {})[moduleId] || [])
-    .filter(resource => typeof resource.url === "string" && resource.url.trim());
-  if (!resources.length) return body;
-
-  const template = document.createElement("template");
-  template.innerHTML = body;
-  const normalize = url => {
-    try { return new URL(url, document.baseURI).href; }
-    catch { return String(url).trim(); }
-  };
-  const seen = new Set([...template.content.querySelectorAll("a[href]")]
-    .map(anchor => normalize(anchor.getAttribute("href"))));
-  const extra = resources.filter(resource => {
-    const url = normalize(resource.url);
-    if (seen.has(url)) return false;
-    seen.add(url);
-    return true;
-  });
-  if (!extra.length) return body;
-
-  let readMore = [...template.content.querySelectorAll("p")].find(paragraph =>
-    [...paragraph.children].some(element => element.tagName === "STRONG"
-      && /^read\s+more\s*:?$/i.test(element.textContent.trim())));
-  if (!readMore) {
-    readMore = document.createElement("p");
-    // const label = document.createElement("strong");
-    // label.className = "eyebrow";
-    // label.textContent = "Read more";
-    // readMore.append(label);
-    // template.content.append(readMore);
-  }
-
-  for (const resource of extra) {
-    readMore.append(document.createTextNode(readMore.querySelector("a[href]") ? "; " : " "));
-    const anchor = document.createElement("a");
-    anchor.href = resource.url;
-    anchor.textContent = resource.title || resource.url;
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-    readMore.append(anchor);
-  }
-  return template.innerHTML;
-}
-
 function harmonizeModuleBody(body) {
   const fieldLabels = [
     "Definition", "Best for", "Data requirements", "Derived from",
@@ -203,7 +156,7 @@ function syncOutputReferenceTitles(body) {
 
 // The shared content dictionary is the sole source of module prose.
 function renderStructuredModuleBody(module, moduleId) {
-  const intro = syncOutputReferenceTitles(harmonizeModuleBody(mergeReadMoreLinks(module.body)));
+  const intro = syncOutputReferenceTitles(harmonizeModuleBody(module.body));
   if (!Array.isArray(module.topics)) return intro;
   const modules = getDrawerModules();
   const cards = module.topics.map(id => {
