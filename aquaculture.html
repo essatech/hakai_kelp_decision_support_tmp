@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Kelp Aquaculture | Kelp Decision Support</title>
+
+
+
+    <!--
+      This loads the shared stylesheet. Future pages such as msp.html can use
+      exactly the same line because they are in the same folder.
+    -->
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <!-- Clicking the brand always returns to the landing page. -->
+            <a class="brand" href="index.html">Kelp Data Decision Support</a>
+
+            <!--
+          Each href names the HTML file the browser should open.
+          aria-current identifies the page the visitor is currently viewing.
+        -->
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="msp.html">Marine Spatial Planning</a>
+                <a href="harvest.html">Wild Harvest</a>
+                <a href="restoration.html">Restoration</a>
+                <a href="aquaculture.html" aria-current="page">Kelp Aquaculture</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="context">
+            <div class="breadcrumb"><a href="index.html">Decision Support</a> › Kelp Aquaculture</div>
+            <hr>
+            <div class="section">
+                <div class="eyebrow" style="color:var(--teal)">Decision context</div>
+                <h1 style="font-size:2.4rem;color:var(--ink)">Kelp aquaculture siting</h1>
+            </div>
+            <hr>
+            <div class="section">
+                <div class="eyebrow" style="color:var(--teal)">Questions that support kelp aquaculture siting decisions
+                </div>
+                <!-- <p>This section covers kelp aquaculture. Use mapped wild kelp and relevant context for initial site
+                    review; ecological, genetic, biosecurity, cultivation, and operational questions can require
+                    additional specialist evidence.</p> -->
+                <div class="grid three">
+                    <a class="card context-card" href="aquaculture-siting.html">
+                        <div class="eyebrow"></div>
+                        <h3 style="color:var(--teal)">Which proposed aquaculture areas need closer review?</h3>
+
+                    </a>
+                    <a class="card context-card" href="aquaculture-wild-bed-proximity.html">
+                        <div class="eyebrow"></div>
+                        <h3 style="color:var(--teal)">How close is a proposed farm to mapped wild kelp?</h3>
+
+                    </a>
+                </div>
+                <br>
+                <hr>
+
+                <div class="section">
+                    <div class="eyebrow" style="color:var(--gold)">Also think about...
+                    </div>
+
+                    <!-- <p>Kelp data are only one piece of information needed to make management decisions. The
+                        following considerations may require additional information, consultation, or assessment
+                        beyond the analyses presented in this guide.</p> -->
+                    <div class="grid three consideration-grid">
+                        <details class="card consideration-card">
+                            <summary><strong>Does the proposed aquaculture site conflict with existing uses or protected
+                                    areas?</strong></summary>
+                            <div class="module-body">
+                                <p>Review proposed uses and designations through the relevant Nation’s planning process,
+                                    with local knowledge holders and Guardians. Spatial overlap alone does not establish
+                                    compatibility.</p>
+                            </div>
+                        </details>
+                        <details class="card consideration-card">
+                            <summary><strong>Is the proposed seed stock or kelp source appropriate for local kelp
+                                    populations?</strong></summary>
+                            <div class="module-body">
+                                <p>Review species, provenance, local adaptation and biosecurity alongside locally held
+                                    and Guardian knowledge. Genetic similarity or proximity to wild beds alone does not
+                                    establish suitability.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <br>
+                <hr>
+
+                <div class="section-heading" style="margin-top:28px">
+                    <div class="eyebrow" style="color:var(--blue)">Related questions</div>
+                    <!-- <p>These questions can provide additional context for understanding the ecosystem to inform
+                        kelp aquaculture planning and stewardship. They are not required steps or decision criteria.</p> -->
+                </div>
+
+                <div class="grid two">
+                    <a class="card context-card shared-question-card" href="kelp-change.html">
+                        <div class="eyebrow"></div>
+                        <h3 style="color:var(--blue)">How is kelp changing in the area?</h3>
+                        <!--  -->
+                    </a>
+
+                    <a class="card context-card shared-question-card" href="kelp-connectivity.html">
+                        <div class="eyebrow"></div>
+                        <h3 style="color:var(--blue)">How are kelp beds connected?</h3>
+
+                    </a>
+                </div>
+                <!-- <responsible-guidance variant="main"></responsible-guidance> -->
+            </div>
+        </section>
+        <prototype-footer></prototype-footer>
+    </main>
+    <!-- This is the pop-up drawer -->
+    <div id="overlay" class="overlay" onclick="closeDrawer()">
+    </div>
+    <aside id="drawer" class="drawer">
+        <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="Close details">
+            ×
+        </button>
+        <div id="drawerContent"></div>
+    </aside>
+    <!-- Loads modules and their behaviour; drawer/pop-up functionality,...  -->
+    <script src="js/prototype-footer.js"></script>
+    <script src="js/modules.js"></script>
+    <script src="js/pathway-data-options.js"></script>
+    <script src="js/page-configs.js"></script>
+    <script src="js/data-fitness-updated.js"></script>
+    <script src="js/guidance-labels.js"></script>
+    <script src="js/responsible-guidance-modules.js"></script>
+
+    <!-- Modularized values put into the drawer on the right hand side -->
+    <script src="js/drawer.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+
+</body>
+
+</html>
