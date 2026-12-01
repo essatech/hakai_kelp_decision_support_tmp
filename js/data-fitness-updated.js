@@ -10,7 +10,7 @@
         restorationMonitoring: { family: "monitoring", focus: "restoration" }, harvestFsc: { family: "fsc" },
         mspOverlapStressors: { family: "overlap" }, mspChangeRefugia: { family: "regional" },
         restorationOpportunity: { family: "restorationSite" }, aquacultureSiting: { family: "aquacultureSite" },
-        aquacultureWildBedProximity: { family: "proximity" }, mspRepresentation: { family: "representation" },
+        aquacultureWildBedProximity: { family: "proximity" }, mspRepresentation: { family: "overlapMaps" },
         sharedChange: { family: "change" }, sharedConnectivity: { family: "connectivity" }
     };
     const arr = v => Array.isArray(v) ? v : v ? [v] : [];
@@ -98,7 +98,7 @@
                 note("Check that the observations resolve the beds of interest; pixel size alone does not establish detectability.");
             } else if (v.focus === "patches") {
                 i.metric = ["patchiness", "extentAny"];
-                i.analysis = ["fragmentationAnalysis"];
+                i.analysis = ["canopyConfig"];
                 i.data = sourceIds(v, ["drone", "aco", "planet"]);
                 i.output = ["distributionMap"];
                 l.metric = "Canopy edge-to-area ratio and canopy extent";
@@ -112,10 +112,10 @@
             mapPeriod();
             r.sourceKeys = ["processing", "analysis"];
             // Intentionally no temporal-report branch on a distribution question.
-        } else if (family === "representation") {
+        } else if (family === "overlapMaps") {
             const occupancy = v.denominator === "occupancy", species = v.denominator === "species";
             i.metric = species ? ["speciesExtent", "extentAny"] : ["extentAny"];
-            i.data.push("stressorData"); i.analysis = ["overlapAnalysis"]; i.output = ["representation"];
+            i.data.push("stressorData"); i.analysis = ["overlapAnalysis"]; i.output = ["overlapMaps"];
             l.metric = occupancy ? "Mapped kelp / protected-area assessment area (%)" : species ? "Regional mapped-kelp representation, by species (%)" : "Kelp inside protected areas / regional mapped kelp (%)";
             l.data = sourceName(v) + " + protected-area boundaries and dates";
             l.analysis = occupancy ? "Calculate protected-area occupancy" : "Calculate regional kelp representation";
@@ -149,7 +149,7 @@
             temporal(v.design);
             if (v.design === "baci") {
                 i.analysis = ["pressureResponseAnalysis", "trend"];
-                i.output = ["cumulativeAssessment", "statusTrendReport"];
+                i.output = ["kelpPressurePathways", "statusTrendReport"];
                 l.analysis = "Evaluate intervention-site change against untreated-site change";
                 l.output = "Comparison of changes at intervention and untreated sites";
                 note("Before/after observations at both site types provide a possible BACI route; use the design requirements in the analysis card.");
@@ -166,7 +166,7 @@
                 const visible = v.method === "quality_visible", roe = v.method === "quality_roe";
                 i.metric = visible ? ["kelpConsumptionQuality", "bryozoanCover"] : ["kelpConsumptionQuality"];
                 i.data = visible ? ["drone", "field", "nationKnowledge"] : ["field", "nationKnowledge"];
-                i.analysis = []; i.output = ["harvestRecommendation"];
+                i.analysis = []; i.output = ["harvestQuantQual"];
                 l.metric = visible ? "Visible consumption-quality characteristics" : title("kelpConsumptionQuality");
                 l.data = visible ? "Drone imagery and field/harvester observations" : roe ? "Current egg/kelp observations and harvester assessments" : "Field and harvester observations";
                 l.analysis = "Summarize separate observations against intended-use criteria";
@@ -178,7 +178,7 @@
             } else if (v.purpose === "unsure") {
                 i.metric = ["biomass", "harvestableBiomass", "kelpConsumptionQuality"];
                 i.data = ["field", "fieldBiomass", "nationKnowledge"];
-                i.analysis = ["biomassRelationship"]; i.output = ["biomassSummary", "harvestRecommendation"];
+                i.analysis = ["biomassRelationship"]; i.output = ["biomassSummary", "harvestQuantQual"];
                 l.metric = "Explore quantity, food quality and harvest criteria";
                 l.data = "Field measurements and Nation/harvester-defined criteria";
                 l.analysis = "Choose whether a quantity estimate is needed";
@@ -190,7 +190,7 @@
                 i.data = model ? [source, "fieldBiomass"] : ["fieldBiomass"];
                 if (v.method === "unsure") i.data = ["fieldBiomass", "drone", "aco", "planet", "landsat"];
                 if (eligible) i.data.push("field", "nationKnowledge");
-                i.analysis = ["biomassRelationship"]; i.output = eligible ? ["biomassSummary", "harvestRecommendation"] : ["biomassSummary"];
+                i.analysis = ["biomassRelationship"]; i.output = eligible ? ["biomassSummary", "harvestQuantQual"] : ["biomassSummary"];
                 l.metric = eligible ? "Biomass meeting explicit harvest criteria" : "Standing biomass in stated mass units and plant parts";
                 l.data = model ? names[source] + " + field mass/calibration observations" : "Field biomass measurements";
                 if (eligible) l.data += " + harvest criteria and relevant quality observations";
@@ -204,13 +204,13 @@
                     l.output = ["mass", "estimate", "paired", "imagery"].includes(v.evidence) ? "Biomass inputs or estimates; harvest criteria still to apply" : "Harvest criteria and quality evidence; biomass observations still needed";
                 }
                 if (v.evidence === "imagery") { plan(); l.output = "Plan for field calibration before biomass estimation"; }
-                if (eligible && v.evidence === "criteria") { plan(); i.output.push("harvestRecommendation"); }
+                if (eligible && v.evidence === "criteria") { plan(); i.output.push("harvestQuantQual"); }
                 if (v.evidence === "dimensions") l.output = "Biomass estimate after checking the size–mass relationship";
                 note(eligible ? "Apply criteria only where observations support the relevant amount; eligible biomass is not a quota or authorization." : "An available estimate or model still needs the checks described in the analysis card.");
             }
         } else if (family === "overlap") {
             i.metric = ["spatialProximity"]; i.data.push("stressorData");
-            i.analysis = ["overlapAnalysis"]; i.output = ["representation"];
+            i.analysis = ["overlapAnalysis"]; i.output = ["overlapMaps"];
             const feature = { uses: "human uses and activity areas", protection: "protected-area boundaries", pressures: "potential pressure layers", all: "uses, protection and potential pressures" }[v.features] || "selected mapped features";
             l.data = sourceName(v) + " + " + feature;
             l.metric = v.result === "percent" ? "Kelp/feature intersection as a share of mapped kelp (%)" : v.result === "area" ? "Mapped intersection area" : "Mapped kelp/feature intersections";
@@ -219,7 +219,7 @@
             note("Mapped overlap does not establish exposure or effects; protection boundaries are designations, not stressors.");
             r.sourceKeys = ["analysis"];
         } else if (family === "proximity") {
-            i.metric = ["spatialProximity"]; i.analysis = ["overlapAnalysis"]; i.output = ["representation"];
+            i.metric = ["spatialProximity"]; i.analysis = ["overlapAnalysis"]; i.output = ["overlapMaps"];
             i.data.push("stressorData"); l.data += " + proposed footprint boundaries";
             l.metric = v.focus === "distance" ? "Distance from the proposed footprint to mapped kelp" : v.focus === "buffers" ? "Mapped overlap under stated buffer distances" : "Footprint/kelp intersection";
             l.analysis = v.focus === "distance" ? "Measure a defined footprint-to-kelp distance" : v.focus === "buffers" ? "Compare explicit buffer scenarios" : "Calculate mapped intersection";
@@ -252,7 +252,7 @@
             note("A screen or shortlist does not establish final suitability or authorization; historical kelp does not establish current conditions.");
             r.sourceKeys = ["planning", "monitoring"];
         } else if (family === "fsc") {
-            i.data.push("nationKnowledge"); i.output = ["harvestRecommendation"];
+            i.data.push("nationKnowledge"); i.output = ["harvestQuantQual"];
             l.output = "Evidence brief for Nation-led planning";
             if (v.focus === "kelp") {
                 i.metric = ["biomass"]; i.data.push("fieldBiomass"); i.analysis = ["biomassRelationship"];
@@ -286,7 +286,7 @@
                 l.metric = "Population-genetic indicators"; l.data = "Genetic records or tissue samples and sampling metadata"; l.analysis = "Analyze population genetic patterns";
                 if (["samples", "none"].includes(v.coverage)) { plan(); l.output = v.coverage === "samples" ? "Plan for laboratory and genetic analysis of the samples" : "Plan for genetic sampling and analysis"; }
             } else if (v.evidence === "structure") {
-                i.metric = ["spatialProximity", "patchiness"]; i.analysis = ["overlapAnalysis", "fragmentationAnalysis"];
+                i.metric = ["spatialProximity", "patchiness"]; i.analysis = ["overlapAnalysis", "canopyConfig"];
                 l.metric = "Bed spacing and canopy edge-to-area ratio"; l.analysis = "Describe mapped configuration and spacing";
                 if (v.coverage === "maps_field") i.data.push("field");
                 if (v.coverage === "none") { plan(); l.output = "Plan for the bed maps needed to describe configuration"; }
