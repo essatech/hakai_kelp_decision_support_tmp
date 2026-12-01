@@ -84,7 +84,7 @@
           "subtitle": "",
           "modules": [
             "distributionMap",
-            "representation",
+            "overlapMaps",
             "monitoringPlanBrief",
             "powerReport"
           ],
@@ -177,13 +177,13 @@
           "kind": "output",
           "title": "4. Outputs",
           "modules": [
-            "representation",
-            "cumulativeAssessment",
+            "overlapMaps",
+            "kelpPressurePathways",
             "distributionMap",
             "monitoringPlanBrief",
             "powerReport"
           ],
-          "recommended": "representation",
+          "recommended": "overlapMaps",
           "subtitle": ""
         }
       ]
@@ -360,12 +360,12 @@
           "title": "4. Outputs",
           "subtitle": "",
           "modules": [
-            "representation",
+            "overlapMaps",
             "statusTrendReport",
             "monitoringPlanBrief",
             "powerReport"
           ],
-          "recommended": "representation"
+          "recommended": "overlapMaps"
         }
       ]
     },
@@ -568,7 +568,7 @@
           "subtitle": "",
           "modules": [
             "biomassSummary",
-            "harvestRecommendation",
+            "harvestQuantQual",
             "monitoringPlanBrief",
             "powerReport"
           ],
@@ -669,8 +669,8 @@
           "subtitle": "",
           "modules": [
             "statusTrendReport",
-            "cumulativeAssessment",
-            "harvestRecommendation",
+            "kelpPressurePathways",
+            "harvestQuantQual",
             "monitoringPlanBrief",
             "powerReport"
           ],
@@ -767,13 +767,13 @@
           "title": "4. Outputs",
           "subtitle": "",
           "modules": [
-            "representation",
+            "overlapMaps",
             "distributionMap",
-            "harvestRecommendation",
+            "harvestQuantQual",
             "monitoringPlanBrief",
             "powerReport"
           ],
-          "recommended": "representation"
+          "recommended": "overlapMaps"
         }
       ]
     },
@@ -966,7 +966,7 @@
           "subtitle": "",
           "modules": [
             "statusTrendReport",
-            "cumulativeAssessment",
+            "kelpPressurePathways",
             "monitoringPlanBrief",
             "distributionMap",
             "powerReport"
@@ -1058,7 +1058,7 @@
           "subtitle": "",
           "modules": [
             "candidateSiteMap",
-            "cumulativeAssessment",
+            "kelpPressurePathways",
             "distributionMap",
             "monitoringPlanBrief",
             "powerReport"
@@ -1152,10 +1152,10 @@
             "monitoringPlanBrief",
             "candidateSiteMap",
             "distributionMap",
-            "representation",
+            "overlapMaps",
             "powerReport"
           ],
-          "recommended": "representation"
+          "recommended": "overlapMaps"
         }
       ]
     },
