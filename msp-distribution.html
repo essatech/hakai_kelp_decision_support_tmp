@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Where are canopy-forming kelps distributed? | Kelp Decision Support</title>
+
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html">Kelp Data Decision Support</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a><a href="msp.html" aria-current="page">Marine Spatial Planning</a>
+                <a href="harvest.html">Wild Harvest</a>
+                <a href="restoration.html">Restoration</a><a href="aquaculture.html">Kelp Aquaculture</a>
+            </nav>
+        </div>
+    </header>
+    <main id="pathwayPage"></main>
+    <div id="overlay" class="overlay" onclick="closeDrawer()"></div>
+    <aside id="drawer" class="drawer"><button type="button" class="drawer-close" onclick="closeDrawer()"
+            aria-label="Close details">×</button>
+        <div id="drawerContent"></div>
+    </aside>
+    <script src="js/modules.js"></script>
+    <script src="js/pathway-data-options.js"></script>
+    <script src="js/page-configs.js"></script>
+    <script src="js/data-fitness-updated.js"></script>
+    <script src="js/responsible-guidance-modules.js"></script>
+    <script src="js/guidance-labels.js"></script>
+    <script src="js/module-stages.js"></script>
+    <script src="js/module-template.js"></script>
+    <script src="js/prototype-footer.js"></script>
+    <script src="js/help-panels.js"></script>
+    <script src="js/pathway-page.js"></script>
+    <script>window.renderPathwayPage("mspDistribution");</script>
+    <script src="js/coastconnect-resources.js"></script>
+    <script src="js/drawer.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+
+</body>
+
+</html>
